@@ -1,4 +1,4 @@
-import { HttpMethods, Pagination } from "../types/api";
+import { CursorPage, HttpMethods, Pagination } from "../types/api";
 import { MessageForm, Post, PostForm } from "../types/post";
 import { apiWithToken } from "./fetch";
 
@@ -17,7 +17,7 @@ export const postService = () => {
     method<PostForm, {}>(HttpMethods.POST, data);
 
   const getPosts = (query: any) =>
-    method<{}, Pagination<Post>>(HttpMethods.GET, {}, undefined, query);
+    method<{}, CursorPage<Post>>(HttpMethods.GET, {}, undefined, query);
 
   const getPostById = (id: number) =>
     method<{}, Post>(HttpMethods.GET, {}, `${id}`);

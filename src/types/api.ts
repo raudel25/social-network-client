@@ -22,6 +22,13 @@ export interface Pagination<T> {
   rows: T[];
 }
 
+// A page of a list read with a cursor (the feed): nextCursor is null on the
+// last page.
+export interface CursorPage<T> {
+  rows: T[];
+  nextCursor: number | null;
+}
+
 export enum HttpMethods {
   GET = "GET",
   POST = "POST",

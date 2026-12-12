@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import { ApiResponse, Pagination } from "../../types/api";
+import { ApiResponse, CursorPage, Pagination } from "../../types/api";
 import { Post } from "../../types/post";
 import { Button, CircularProgress } from "@mui/material";
 import { NoItemsV1, NoItemsV2 } from "../../common/NoItems";
@@ -11,9 +11,22 @@ import { profileService } from "../../api/profile";
 
 interface PostItemsProps {
   allWindow?: boolean;
-  load: (query: any) => Promise<ApiResponse<Pagination<Post>>>;
+  // The feed answers with a cursor; the other lists with pages
+  load: (
+    query: any
+  ) => Promise<ApiResponse<Pagination<Post> | CursorPage<Post>>>;
   setErrorMessage: (errorMessage: string) => void;
 }
+
+const limit = 10;
+
+// The query of the page after this one, or null if it was the last one
+const nextQuery = (page: Pagination<Post> | CursorPage<Post>) => {
+  if ("nextCursor" in page) {
+    return page.nextCursor === null ? null : { limit, cursor: page.nextCursor };
+  }
+  return page.page < page.totalPages ? { limit, page: page.page + 1 } : null;
+};
 
 const PostItems: FC<PostItemsProps> = ({
   load,
@@ -22,23 +35,19 @@ const PostItems: FC<PostItemsProps> = ({
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [rePost, setRePost] = useState<number | undefined>();
-  const [pagination, setPagination] = useState<Pagination<Post>>({
-    limit: 10,
-    page: 0,
-    totalRows: 0,
-    totalPages: 0,
-    rows: [],
-  });
+  const [rows, setRows] = useState<Post[]>([]);
+  const [next, setNext] = useState<any | null>(null);
+
+  const updateRow = (id: number, update: (post: Post) => Post) =>
+    setRows(rows.map((p) => (p.id == id ? update(p) : p)));
 
   const { reaction } = postService();
   const { followUnFollow } = profileService();
 
   const loadPosts = async (clear: boolean) => {
     setLoading(true);
-    const response = await load({
-      limit: pagination.limit,
-      page: clear ? 1 : pagination.page + 1,
-    });
+    // The first page of either kind: the API ignores what it does not use
+    const response = await load(clear ? { limit, page: 1 } : next);
     setLoading(false);
 
     if (!response.ok) {
@@ -46,14 +55,9 @@ const PostItems: FC<PostItemsProps> = ({
       return;
     }
 
-    setPagination(
-      clear
-        ? { ...response.value!, rows: response.value!.rows ?? [] }
-        : {
-            ...response.value!,
-            rows: [...pagination.rows, ...(response.value!.rows ?? [])],
-          }
-    );
+    const page = response.value!;
+    setRows(clear ? page.rows ?? [] : [...rows, ...(page.rows ?? [])]);
+    setNext(nextQuery(page));
   };
 
   useEffect(() => {
@@ -72,24 +76,17 @@ const PostItems: FC<PostItemsProps> = ({
       return;
     }
 
-    setPagination({
-      ...pagination,
-      rows: pagination.rows.map((p) =>
-        p.id == id
-          ? {
-              ...p,
-              reaction: !p.reaction,
-              cantReactions: p.cantReactions + (p.reaction ? -1 : 1),
-            }
-          : p
-      ),
-    });
+    updateRow(id, (p) => ({
+      ...p,
+      reaction: !p.reaction,
+      cantReactions: p.cantReactions + (p.reaction ? -1 : 1),
+    }));
   };
 
   const followUnFollowFunc = async (id: number) => {
     setLoading(true);
     const response = await followUnFollow(
-      pagination.rows.filter((p) => p.id == id)[0].profile.id
+      rows.filter((p) => p.id == id)[0].profile.id
     );
     setLoading(false);
 
@@ -98,17 +95,10 @@ const PostItems: FC<PostItemsProps> = ({
       return;
     }
 
-    setPagination({
-      ...pagination,
-      rows: pagination.rows.map((p) =>
-        p.id == id
-          ? {
-              ...p,
-              profile: { ...p.profile, follow: !p.profile.follow },
-            }
-          : p
-      ),
-    });
+    updateRow(id, (p) => ({
+      ...p,
+      profile: { ...p.profile, follow: !p.profile.follow },
+    }));
   };
 
   if (loading) {
@@ -123,9 +113,8 @@ const PostItems: FC<PostItemsProps> = ({
 
   return (
     <>
-      {pagination.totalRows === 0 &&
-        (allWindow ? <NoItemsV1 /> : <NoItemsV2 />)}
-      {pagination.rows.map((p, ind) => (
+      {rows.length === 0 && (allWindow ? <NoItemsV1 /> : <NoItemsV2 />)}
+      {rows.map((p, ind) => (
         <PostItem
           key={ind}
           post={p}
@@ -135,7 +124,7 @@ const PostItems: FC<PostItemsProps> = ({
         />
       ))}
       <div className="center-content">
-        {pagination.page < pagination.totalPages && (
+        {next !== null && (
           <Button onClick={() => loadPosts(false)}>See more</Button>
         )}
       </div>
@@ -145,17 +134,7 @@ const PostItems: FC<PostItemsProps> = ({
         open={rePost != null}
         rePostId={rePost}
         handleOk={() =>
-          setPagination({
-            ...pagination,
-            rows: pagination.rows.map((p) =>
-              p.id == rePost
-                ? {
-                    ...p,
-                    cantRePosts: p.cantRePosts + 1,
-                  }
-                : p
-            ),
-          })
+          updateRow(rePost!, (p) => ({ ...p, cantRePosts: p.cantRePosts + 1 }))
         }
         handleClose={() => setRePost(undefined)}
       />
