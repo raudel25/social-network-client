@@ -9,4 +9,17 @@ export default defineConfig({
   },
   server: { port: 3000 },
   preview: { port: 3000 },
+  build: {
+    rollupOptions: {
+      output: {
+        // Libraries change less often than the app: in their own chunks they
+        // stay cached across deploys.
+        manualChunks: {
+          react: ["react", "react-dom", "react-router-dom"],
+          mui: ["@mui/material", "@emotion/react", "@emotion/styled"],
+          query: ["@tanstack/react-query"],
+        },
+      },
+    },
+  },
 });
