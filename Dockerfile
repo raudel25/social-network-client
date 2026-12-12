@@ -1,26 +1,18 @@
-# Paso 1: Utilizar una imagen base de Node.js
-FROM node:latest AS build
-
-# Paso 2: Establecer el directorio de trabajo dentro del contenedor
+# Build. The API URL is baked into the bundle: .env.production, unless the
+# VITE_API_URL build argument overrides it.
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# Paso 3: Copiar el archivo package.json y el archivo yarn.lock
 COPY package.json yarn.lock ./
-
-# Paso 4: Instalar las dependencias de la aplicación
 RUN yarn install --frozen-lockfile
-
-# Paso 5: Copiar todo el código fuente de la aplicación al contenedor
 COPY . .
+ARG VITE_API_URL=""
+RUN if [ -z "$VITE_API_URL" ]; then unset VITE_API_URL; fi && yarn build
 
-# Paso 6: Construir la aplicación de producción
-RUN yarn build
-
-# Paso 7: Instalar las dependencias para el servidor
-RUN yarn add express serve-static
-
-# Paso 8: Exponer el puerto en el que se ejecutará la aplicación
-EXPOSE 3000
-
-# Paso 9: Comando para iniciar la aplicación con Node.js
-CMD ["node", "server.js"]
+# Serve: static files from an nginx that runs without root.
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
+# Render and most hosts pass the port in $PORT.
+ENV PORT=8080
+EXPOSE 8080
