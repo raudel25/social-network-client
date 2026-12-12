@@ -1,4 +1,4 @@
-import React, { FC, useState, useEffect } from "react";
+import { FC, useState, useEffect } from "react";
 import { RichText } from "../types/api";
 import MUIRichTextEditor, { TMUIRichTextEditorProps } from "mui-rte";
 import { EditorState, convertToRaw } from "draft-js";

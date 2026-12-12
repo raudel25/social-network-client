@@ -109,7 +109,7 @@ const ProfilePage = () => {
     else setValue(0);
   }, [searchParams]);
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     if (newValue === 0) setSearchParams({ tab: "posts" });
     else if (newValue === 1) setSearchParams({ tab: "followers" });
     else if (newValue === 2) setSearchParams({ tab: "following" });

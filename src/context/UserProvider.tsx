@@ -9,7 +9,7 @@ export const UserContext = createContext<{
   logout: () => void;
 }>({
   user: null,
-  setUser: (user: User) => {},
+  setUser: () => {},
   login: () => {},
   logout: () => {},
 });

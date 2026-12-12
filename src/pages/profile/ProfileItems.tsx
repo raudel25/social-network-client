@@ -6,10 +6,8 @@ import {
   Typography,
 } from "@mui/material";
 import {
-  FC,
   useContext,
   useEffect,
-  useRef,
   useState,
   forwardRef,
   useImperativeHandle,

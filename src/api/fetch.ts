@@ -1,7 +1,6 @@
 import { ApiResponse, HttpMethods } from "../types/api";
-import querystring from "querystring";
 
-const baseUrl: string | undefined = process.env.REACT_APP_API_URL;
+const baseUrl: string | undefined = import.meta.env.VITE_API_URL;
 
 export const fetchNoToken = (
   endpoint: string,
@@ -10,7 +9,7 @@ export const fetchNoToken = (
   query: any = {}
 ): Promise<Response> => {
   const queryString =
-    Object.keys(query).length === 0 ? "" : `?${querystring.stringify(query)}`;
+    Object.keys(query).length === 0 ? "" : `?${new URLSearchParams(query)}`;
   const url = `${baseUrl}/${endpoint}${queryString}`;
 
   if (method === HttpMethods.GET) {
@@ -33,7 +32,7 @@ export const fetchWithToken = (
   query: any = {}
 ): Promise<Response> => {
   const queryString =
-    Object.keys(query).length === 0 ? "" : `?${querystring.stringify(query)}`;
+    Object.keys(query).length === 0 ? "" : `?${new URLSearchParams(query)}`;
   const url = `${baseUrl}/${endpoint}${queryString}`;
 
   const token =

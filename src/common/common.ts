@@ -2,7 +2,7 @@
 export function displayPhoto(id?: number) {
   if (!id) return "";
 
-  return `${process.env.REACT_APP_API_URL}/photo/${id}`;
+  return `${import.meta.env.VITE_API_URL}/photo/${id}`;
 }
 
 export function isStringANumber(value: string): boolean {

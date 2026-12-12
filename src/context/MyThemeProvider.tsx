@@ -7,7 +7,7 @@ export const MyThemeThemeContext = React.createContext<{
   setTheme: (newTheme: PaletteMode) => void;
 }>({
   currentTheme: "light",
-  setTheme: (newTheme: PaletteMode) => {},
+  setTheme: () => {},
 });
 
 export interface MyThemeProviderProps {
