@@ -1,5 +1,8 @@
 # Changelog
 
+All notable changes to this project are documented here. The format is based
+on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
 ## [Unreleased]
 
 ### Added
@@ -16,6 +19,7 @@
 - After signing in, the user goes back to the page they asked for.
 - Show and hide password; "Keep me signed in".
 - Copy the link of a post.
+- A new post shows up first in the feed right after publishing it.
 
 ### Changed
 

@@ -13,9 +13,6 @@ export function useFeed() {
     queryFn: ({ pageParam, signal }) => postsApi.feed(pageParam, signal),
     initialPageParam: undefined as number | undefined,
     getNextPageParam: nextCursorParam,
-    // The API leaves out the posts the viewer has already seen, so reading the
-    // feed again would empty it. It is only read again on a new session.
-    staleTime: Infinity,
   });
 }
 
@@ -79,8 +76,11 @@ export function useCreatePost(username: string) {
         );
         void queryClient.invalidateQueries({ queryKey: postKeys.rePosts(rePostId) });
       }
-      // Not the feed: see useFeed.
-      return queryClient.invalidateQueries({ queryKey: postKeys.byUser(username) });
+      // The feed has the viewer's own posts: read again, the new one is first.
+      return Promise.all([
+        queryClient.invalidateQueries({ queryKey: postKeys.feed() }),
+        queryClient.invalidateQueries({ queryKey: postKeys.byUser(username) }),
+      ]);
     },
   });
 }

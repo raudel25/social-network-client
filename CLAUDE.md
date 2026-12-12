@@ -35,8 +35,6 @@ src/test/           MSW server, fixtures, renderApp (mounts the whole app)
 - Query keys come from the factories in `keys.ts`. Posts and profiles are
   cached in many lists at once: change them with `updateCachedPosts` /
   `updateProfiles`, never by hand in one list.
-- Never invalidate or refetch `postKeys.feed()`: the API skips posts already
-  seen, so reading it again empties it.
 - Mutation errors become snackbars in `lib/queryClient.ts`; a form that shows
   its own error sets `meta: { inlineError: true }`. Success messages go in
   `meta.successMessage`.

@@ -13,9 +13,9 @@ The API lives in [social-network](https://github.com/raudel25/social-network)
 (Go, PostgreSQL).
 
 The features are the usual ones; this README is mostly about how they are
-built: one cache behind every view of a post, a feed that must never be read
-twice, HTML from other users that cannot run anything, and tests that drive the
-whole app over a mocked network.
+built: one cache behind every view of a post, a feed that pages while it
+changes, HTML from other users that cannot run anything, and tests that drive
+the whole app over a mocked network.
 
 <p align="center">
   <img src="docs/screenshots/feed.png" alt="The feed on desktop" width="100%">
@@ -85,15 +85,17 @@ leaves.
 Mutations that the API answers without data (a new post, a comment) update the
 counters in the cache and invalidate only the lists that changed.
 
-### The feed is read once
+### A feed that changes while it is read
 
-The API leaves out of the feed the posts the viewer has already seen, so
-reading the feed again does not refresh it: it empties it. The feed query is
-never stale (`staleTime: Infinity`) and is never invalidated, not even after
-posting; it is read again only by a new session. It pages with the cursor the
-API returns (`nextCursor`), and the other lists, which do not change while they
-are read, with page numbers. Both are the same `InfiniteList`, which loads the
-next page when its end comes near the screen.
+New posts arrive while the user scrolls, so the feed pages with the cursor the
+API returns (`nextCursor`, the id of the last post read) instead of page
+numbers, which would repeat or skip posts. The other lists, which do not change
+while they are read, keep page numbers. Both are the same `InfiniteList`, which
+loads the next page when its end comes near the screen.
+
+After publishing, the feed is read again so the new post is first; TanStack
+Query reads the pages again one by one from the first cursor, so they stay
+consistent.
 
 ### The session
 
