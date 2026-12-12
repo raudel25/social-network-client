@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn format:check
+      - run: yarn lint
+      - run: yarn typecheck
+      - run: yarn test:coverage
+      - run: yarn build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t social-network-client .
+      # The image must serve the app and fall back to it for client routes.
+      - run: |
+          docker run -d --name client -p 8080:8080 social-network-client
+          for i in $(seq 1 20); do curl -fs localhost:8080/ > /dev/null && break; sleep 0.5; done
+          curl -fs localhost:8080/profile/ada | grep -q '<div id="root">'
+          curl -fsI localhost:8080/ | grep -qi 'content-security-policy'
