@@ -19,7 +19,9 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - After signing in, the user goes back to the page they asked for.
 - Show and hide password; "Keep me signed in".
 - Copy the link of a post.
-- A new post shows up first in the feed right after publishing it.
+- A new post shows up first in the feed right after publishing it. Needs the
+  API whose feed no longer leaves out the posts it delivered before
+  (social-network, unreleased): with the previous one it would empty the feed.
 
 ### Changed
 

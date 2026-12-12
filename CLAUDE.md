@@ -15,7 +15,8 @@ yarn test              # Vitest in watch mode; yarn test:coverage runs once
 yarn build             # tsc + vite build
 ```
 
-All of these must pass before every commit; CI runs them plus the Docker build.
+All of these must pass before every commit. CI (`.github/workflows/ci.yml`)
+runs them plus the Docker build on every push (except `main`) and pull request.
 
 ## Layout
 
@@ -47,9 +48,28 @@ src/test/           MSW server, fixtures, renderApp (mounts the whole app)
 - UI text is English; comments explain why, not what.
 - Commit messages are short and lowercase, describing the change, without
   co-author trailers.
-- Record user-visible changes under `## [Unreleased]` in `CHANGELOG.md`.
+- Record user-visible changes in `CHANGELOG.md`.
 
-## Branches and deploys
+## Branches, CI and releases
 
-`develop` is the working branch and the default on GitHub; `main` only receives
-releases. Never push to `main` without confirming with the user.
+- `develop` is the working branch and the default branch on GitHub (also in
+  the API). `main` only receives releases.
+- Render deploys `main` automatically on every push
+  (https://social-network-client-6f8h.onrender.com), so never commit or push
+  directly to `main`.
+- `.github/workflows/ci.yml`: format, lint, types, tests, build and the Docker
+  image, on every push (except `main`) and on every pull request. It is also
+  called by the release workflow.
+- `.github/workflows/release.yml`: on every push to `main`, if the version in
+  `package.json` has no tag yet, it runs CI and publishes the GitHub release
+  `vX.Y.Z` with the production build and the notes of that version from
+  `CHANGELOG.md`.
+- To release, use the `/release` skill (`.claude/skills/release/`) or
+  `scripts/release.sh <major|minor|patch|X.Y.Z> [--dry-run]` from a clean
+  `develop` in sync with origin. The script bumps the version, dates the
+  changelog, runs the checks of CI, merges `develop` into `main` and pushes
+  both. Always confirm with the user before running it without `--dry-run`:
+  it deploys to production. A client that needs an unreleased change of the
+  API goes after the API's release.
+- Keep `## [Unreleased]` in `CHANGELOG.md` up to date as changes land: it
+  becomes the release notes.

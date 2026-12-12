@@ -193,6 +193,12 @@ To use another API, set `VITE_API_URL` in `.env.local` (see `.env.example`).
 
 ## Deployment
 
+`develop` is the working branch; `main` only receives releases, and Render
+deploys it. `scripts/release.sh <major|minor|patch|X.Y.Z>` (or the `/release`
+skill in Claude Code) dates the changelog, runs every check, and merges
+`develop` into `main`; GitHub Actions then publishes the release `vX.Y.Z` with
+its notes from `CHANGELOG.md` and the production build.
+
 The image is built in two stages: the app is built with Node, and only the
 static files are copied onto `nginx-unprivileged` (no root), which serves them
 with long-lived caching for the hashed assets, `index.html` for every client
