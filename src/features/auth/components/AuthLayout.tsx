@@ -57,8 +57,8 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             maxWidth: 420,
             p: { xs: 3, sm: 5 },
             borderRadius: 5,
-            border: { xs: 0, sm: 1 },
-            borderColor: "divider",
+            // Only the width: a responsive `border` would reset the color.
+            borderWidth: { xs: 0, sm: 1 },
           }}
         >
           <Stack spacing={1} sx={{ mb: 4 }}>
