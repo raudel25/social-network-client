@@ -1,7 +1,7 @@
 import SearchIcon from "@mui/icons-material/Search";
 import { InputAdornment, TextField } from "@mui/material";
 import { useState, type FormEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
 
 // Searching goes to /search?q=..., so results can be linked and go back works.
 export function SearchField({ autoFocus = false }: { autoFocus?: boolean }) {
@@ -12,7 +12,7 @@ export function SearchField({ autoFocus = false }: { autoFocus?: boolean }) {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const q = value.trim();
-    if (q) navigate(`/search?q=${encodeURIComponent(q)}`);
+    if (q) void navigate(`/search?q=${encodeURIComponent(q)}`);
   };
 
   return (

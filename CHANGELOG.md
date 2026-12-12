@@ -25,9 +25,11 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Built with Vite instead of Create React App; the first page loads 191 kB of
+- Built with Vite instead of Create React App; the first page loads 202 kB of
   JavaScript instead of 356 kB, and the editor loads only when used.
 - The editor is Tiptap; `mui-rte` and Draft.js did not support React 18.
+- React Router 7 and Zod 4, which fix the known vulnerabilities of the
+  previous versions.
 - Editing the profile is one form instead of three steps.
 - The Docker image serves the build from nginx without root, on `$PORT`
   (8080 by default) instead of 3000.

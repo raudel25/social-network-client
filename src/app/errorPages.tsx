@@ -1,5 +1,5 @@
 import { Box, Button } from "@mui/material";
-import { Link as RouterLink, useRouteError } from "react-router-dom";
+import { Link as RouterLink, useRouteError } from "react-router";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 

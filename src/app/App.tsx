@@ -2,7 +2,7 @@ import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { SnackbarProvider } from "notistack";
 import { useState, type ReactNode } from "react";
-import { RouterProvider } from "react-router-dom";
+import { RouterProvider } from "react-router";
 import { SplashScreen } from "@/components/SplashScreen";
 import { SessionProvider, useSession } from "@/features/auth/session";
 import { createQueryClient } from "@/lib/queryClient";
@@ -52,5 +52,5 @@ export function AppRoutes({ createRouter }: { createRouter: () => Router }) {
   const [router] = useState(createRouter);
 
   if (restoring) return <SplashScreen />;
-  return <RouterProvider router={router} future={{ v7_startTransition: true }} />;
+  return <RouterProvider router={router} />;
 }

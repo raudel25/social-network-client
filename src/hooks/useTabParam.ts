@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 
 // The selected tab lives in `?tab=`, so it survives a reload and can be linked.
 export function useTabParam<T extends string>(tabs: readonly T[]): [T, (tab: T) => void] {

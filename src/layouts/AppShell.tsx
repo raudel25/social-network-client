@@ -1,6 +1,6 @@
 import { Box, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import { ComposeProvider } from "@/features/posts/components/ComposeProvider";
 import { PostSkeleton } from "@/features/posts/components/PostSkeleton";
 import { SearchField } from "@/features/profiles/components/SearchField";

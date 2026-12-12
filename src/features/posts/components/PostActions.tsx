@@ -4,7 +4,7 @@ import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import RepeatIcon from "@mui/icons-material/Repeat";
 import { Button, Stack } from "@mui/material";
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useToggleReaction } from "../queries";
 import type { Post } from "../types";
 import { useCompose } from "./ComposeProvider";
@@ -20,7 +20,7 @@ export function PostActions({ post }: { post: Post }) {
         label={`Comment (${post.cantMessages})`}
         icon={<ChatBubbleOutlineIcon fontSize="small" />}
         count={post.cantMessages}
-        onClick={() => navigate(`/post/${post.id}?tab=comments`)}
+        onClick={() => void navigate(`/post/${post.id}?tab=comments`)}
       />
       <ActionButton
         label={`Repost (${post.cantRePosts})`}

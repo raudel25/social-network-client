@@ -19,12 +19,12 @@ export const signUpSchema = z
       .min(3, "At least 3 characters")
       .max(30, "At most 30 characters")
       .regex(/^\S+$/, "No spaces"),
-    email: z.string().trim().email("Enter a valid email"),
+    email: z.string().trim().pipe(z.email("Enter a valid email")),
     password: z.string().min(PASSWORD_MIN, `At least ${PASSWORD_MIN} characters`),
     confirm: z.string(),
   })
   .refine((values) => values.password === values.confirm, {
-    message: "The passwords don't match",
+    error: "The passwords don't match",
     path: ["confirm"],
   });
 

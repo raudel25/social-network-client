@@ -1,6 +1,6 @@
 import { Box, Link, Skeleton, Stack, Typography } from "@mui/material";
 import type { InfiniteData, UseInfiniteQueryResult } from "@tanstack/react-query";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 import { InfiniteList } from "@/components/InfiniteList";
 import { UserAvatar } from "@/components/UserAvatar";
 import type { Profile } from "../types";

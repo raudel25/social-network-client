@@ -8,7 +8,7 @@ import {
   Paper,
   Toolbar,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 import { ColorModeToggle } from "@/components/ColorModeToggle";
 import { Logo } from "@/components/Logo";
 import { useCompose } from "@/features/posts/components/ComposeProvider";

@@ -15,7 +15,7 @@ export default defineConfig({
         // Libraries change less often than the app: in their own chunks they
         // stay cached across deploys.
         manualChunks: {
-          react: ["react", "react-dom", "react-router-dom"],
+          react: ["react", "react-dom", "react-router"],
           mui: ["@mui/material", "@emotion/react", "@emotion/styled"],
           query: ["@tanstack/react-query"],
         },

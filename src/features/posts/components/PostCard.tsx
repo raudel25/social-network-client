@@ -1,6 +1,6 @@
 import { Box, Link, Stack, Tooltip, Typography } from "@mui/material";
 import type { MouseEvent } from "react";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router";
 import { RichTextContent } from "@/components/RichTextContent";
 import { UserAvatar } from "@/components/UserAvatar";
 import { formatFull, formatRelative } from "@/lib/date";
@@ -25,7 +25,9 @@ export function PostCard({ post }: { post: Post }) {
     <Box
       component="article"
       aria-label={`Post by ${post.profile.name}`}
-      onClick={(event) => opensPost(event) && navigate(`/post/${post.id}`)}
+      onClick={(event) => {
+        if (opensPost(event)) void navigate(`/post/${post.id}`);
+      }}
       sx={{
         display: "flex",
         gap: 1.5,
@@ -131,9 +133,11 @@ function QuotedPost({ post }: { post: Post }) {
       aria-label={`Original post by ${post.profile.name}`}
       onClick={(event) => {
         event.stopPropagation();
-        if (opensPost(event)) navigate(`/post/${post.id}`);
+        if (opensPost(event)) void navigate(`/post/${post.id}`);
       }}
-      onKeyDown={(event) => event.key === "Enter" && navigate(`/post/${post.id}`)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") void navigate(`/post/${post.id}`);
+      }}
       sx={{
         mt: 1.5,
         p: 1.5,

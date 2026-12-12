@@ -1,7 +1,7 @@
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { Box, IconButton, Typography } from "@mui/material";
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 interface PageHeaderProps {
   title: ReactNode;
@@ -30,7 +30,7 @@ export function PageHeader({ title, subtitle, back = false, children }: PageHead
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, px: 2, minHeight: 56 }}>
         {back && (
-          <IconButton aria-label="Back" edge="start" onClick={() => navigate(-1)}>
+          <IconButton aria-label="Back" edge="start" onClick={() => void navigate(-1)}>
             <ArrowBackIcon />
           </IconButton>
         )}

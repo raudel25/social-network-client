@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter, Navigate, type RouteObject } from "react-router-dom";
+import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { RedirectIfAuthenticated, RequireAuth } from "@/features/auth/guards";
+import { SplashScreen } from "@/components/SplashScreen";
 import { AppShell } from "@/layouts/AppShell";
 import { NotFoundPage, RouteErrorPage } from "./errorPages";
 
@@ -12,6 +13,8 @@ const page = (load: () => Promise<{ default: ComponentType }>): Pick<RouteObject
 export const routes: RouteObject[] = [
   {
     errorElement: <RouteErrorPage />,
+    // Shown while the chunk of the first page loads.
+    hydrateFallbackElement: <SplashScreen />,
     children: [
       {
         path: "auth",
@@ -45,12 +48,4 @@ export const routes: RouteObject[] = [
   },
 ];
 
-// Opts in to the behavior of React Router 7 now, so upgrading changes nothing.
-export const routerFuture = {
-  v7_relativeSplatPath: true,
-  v7_fetcherPersist: true,
-  v7_normalizeFormMethod: true,
-  v7_skipActionErrorRevalidation: true,
-} as const;
-
-export const createRouter = () => createBrowserRouter(routes, { future: routerFuture });
+export const createRouter = () => createBrowserRouter(routes);

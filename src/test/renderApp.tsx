@@ -1,9 +1,9 @@
 import { type QueryClient } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createMemoryRouter } from "react-router-dom";
+import { createMemoryRouter } from "react-router";
 import { AppProviders, AppRoutes } from "@/app/App";
-import { routerFuture, routes } from "@/app/router";
+import { routes } from "@/app/router";
 import type { Session } from "@/features/auth/types";
 import { createQueryClient } from "@/lib/queryClient";
 import { API, http, ok, server } from "./server";
@@ -27,8 +27,7 @@ export async function renderApp({ route = "/", session }: Options = {}) {
   });
 
   let router!: ReturnType<typeof createMemoryRouter>;
-  const createRouter = () =>
-    (router = createMemoryRouter(routes, { initialEntries: [route], future: routerFuture }));
+  const createRouter = () => (router = createMemoryRouter(routes, { initialEntries: [route] }));
 
   const user = userEvent.setup();
   render(

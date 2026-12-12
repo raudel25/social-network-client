@@ -1,6 +1,6 @@
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
 import { Box, Link, Stack, Tooltip, Typography } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 import { EmptyState } from "@/components/EmptyState";
 import { RichTextContent } from "@/components/RichTextContent";
 import { UserAvatar } from "@/components/UserAvatar";

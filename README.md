@@ -131,7 +131,7 @@ chunks of their own, so a deploy that changes only the app keeps them cached.
 
 |                                   | Before (Create React App) | Now (Vite)          |
 | --------------------------------- | ------------------------- | ------------------- |
-| JavaScript to show the first page | 356 kB, one file          | 191 kB in 4 files   |
+| JavaScript to show the first page | 356 kB, one file          | 202 kB in 4 files   |
 | Editor                            | always                    | 97 kB, on first use |
 
 Sizes are gzipped.

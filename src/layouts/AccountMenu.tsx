@@ -12,7 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useState, type MouseEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { UserAvatar } from "@/components/UserAvatar";
 import { useCurrentUser, useSession } from "@/features/auth/session";
 
@@ -70,7 +70,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
         <MenuItem
           onClick={() => {
             close();
-            navigate(`/profile/${username}`);
+            void navigate(`/profile/${username}`);
           }}
         >
           <ListItemIcon>
