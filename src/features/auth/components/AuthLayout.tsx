@@ -58,6 +58,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             p: { xs: 3, sm: 5 },
             borderRadius: 5,
             border: { xs: 0, sm: 1 },
+            borderColor: "divider",
           }}
         >
           <Stack spacing={1} sx={{ mb: 4 }}>

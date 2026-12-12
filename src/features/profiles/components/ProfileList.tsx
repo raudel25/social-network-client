@@ -63,7 +63,8 @@ export function ProfileListItem({
               // Two lines at most: line-clamp still needs the -webkit- box.
               display: "-webkit-box",
               WebkitLineClamp: 2,
-              "-webkit-box-orient": "vertical",
+              // eslint-disable-next-line @typescript-eslint/no-deprecated -- line-clamp needs it
+              WebkitBoxOrient: "vertical",
               overflow: "hidden",
             }}
           >

@@ -29,6 +29,10 @@ export function createAppTheme(mode: PaletteMode) {
       button: { fontWeight: 600, textTransform: "none" },
     },
     components: {
+      MuiCssBaseline: {
+        // Links that wrap an avatar or the logo; text links use MUI's Link.
+        styleOverrides: { a: { color: "inherit", textDecoration: "none" } },
+      },
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: { root: { borderRadius: 999, paddingInline: 18 } },
