@@ -5,6 +5,11 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+This version needs the API released after its cursor feed (social-network,
+`[Unreleased]` at the time of writing): it sends the token as
+`Authorization: Bearer <token>`, reads the feed with a cursor, and reads the
+feed again after posting. Release the API first.
+
 ### Added
 
 - Responsive layout: icon rail on tablets, top bar, bottom navigation and a
@@ -19,12 +24,13 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - After signing in, the user goes back to the page they asked for.
 - Show and hide password; "Keep me signed in".
 - Copy the link of a post.
-- A new post shows up first in the feed right after publishing it. Needs the
-  API whose feed no longer leaves out the posts it delivered before
-  (social-network, unreleased): with the previous one it would empty the feed.
+- A new post shows up first in the feed right after publishing it.
 
 ### Changed
 
+- The feed is read with a cursor (`nextCursor`) instead of page numbers, so
+  posts published while scrolling never repeat or skip a post.
+- Requests send the token as `Authorization: Bearer <token>`.
 - Built with Vite instead of Create React App; the first page loads 202 kB of
   JavaScript instead of 356 kB, and the editor loads only when used.
 - The editor is Tiptap; `mui-rte` and Draft.js did not support React 18.
@@ -36,6 +42,8 @@ on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Photo URLs no longer carry the session token, which ended up in logs and in
+  the browser history.
 - HTML of posts and bios is sanitized; comments could inject markup.
 - The profile banner was never shown.
 - Registration required a password of exactly 8 characters instead of at
